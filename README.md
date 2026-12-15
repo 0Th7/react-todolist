@@ -1,16 +1,11 @@
-# React + Vite
+//1. Dove vive lo stato?
+//In Vanilla è la variabile tasks in main.js. In React è in App.jsx, nella riga con useState che richiama leggiDaStorage. NuovoTask ha uno stato suo solo per il testo del campo.
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+//2. Quante volte compare render()? Chi ridisegna in React?
+//In Vanilla render() viene chiamata 4 volte, una per ogni azione più l'avvio. In React non compare mai: ridisegna React da solo quando chiami setTasks dentro applica.
 
-Currently, two official plugins are available:
+//3. Come si sa su quale task hai cliccato?
+//In Vanilla il click sulla lista risale al li, legge l'id da data-id e lo converte in numero. In React l'id è già nella prop di RigaTask e viene passato direttamente a onInverti e onRimuovi.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+//4. Quali righe sono rimaste identiche?
+//Le tre formule: spread per aggiungere, map con spread per modificare, filter per togliere. Identici anche Date.now(), JSON.parse/JSON.stringify e evento.preventDefault(). Cambiano solo i nomi. La chiave del salvataggio qui è todo-elenco
